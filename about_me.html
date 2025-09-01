@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Обо мне</title>
+  <style>
+    :root { --bg:#0f172a; --fg:#e2e8f0; --muted:#94a3b8; --card:#111827; --accent:#38bdf8; }
+    @media (prefers-color-scheme: light) {
+      :root { --bg:#f8fafc; --fg:#0f172a; --muted:#475569; --card:#ffffff; --accent:#0ea5e9; }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 100% -50%, rgba(56,189,248,.15), transparent),
+                  radial-gradient(900px 500px at -20% 0%, rgba(34,197,94,.12), transparent),
+                  var(--bg);
+      color: var(--fg);
+    }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 32px 20px 80px; }
+    header {
+      display: grid; gap: 12px;
+      grid-template-columns: 96px 1fr;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+    .avatar {
+      width: 96px; height: 96px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #22c55e);
+      display: grid; place-items: center; color: white; font-weight: 800; font-size: 28px;
+      box-shadow: 0 8px 30px rgba(0,0,0,.25);
+    }
+    h1 { margin: 0; font-size: 28px; line-height: 1.2; }
+    h1 span { color: var(--accent); }
+    p.lead { margin: 8px 0 0; color: var(--muted); }
+    .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); }
+    .card {
+      background: var(--card); border: 1px solid rgba(148,163,184,.15);
+      border-radius: 16px; padding: 18px 18px 16px;
+      box-shadow: 0 6px 20px rgba(0,0,0,.12);
+    }
+    .card h2 { margin: 0 0 8px; font-size: 18px; }
+    ul { margin: 0; padding-left: 18px; }
+    li { margin: 6px 0; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    footer { margin-top: 28px; font-size: 14px; color: var(--muted); }
+    .badge { display:inline-block; padding:2px 8px; border-radius:999px; border:1px solid rgba(148,163,184,.35); font-size:12px; }
+    .row { display:flex; gap:8px; flex-wrap:wrap; }
+    .timeline { border-left:2px solid rgba(148,163,184,.25); padding-left:12px; }
+    .timeline-item { margin: 10px 0; }
+    .timeline-item b { display:block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="avatar" aria-hidden="true">Я</div>
+      <div>
+        <h1>Привет! Я <span>Имя Фамилия</span></h1>
+        <p class="lead">Frontend-разработчик, люблю чистый код, доступные интерфейсы и кофе ☕</p>
+      </div>
+    </header>
+
+    <div class="grid" role="main">
+      <section class="card">
+        <h2>Обо мне</h2>
+        <p>Коротко: делаю быстрые и удобные веб-приложения. Нравится работать с
+          <b>HTML</b>, <b>CSS</b>, <b>JavaScript</b> и <b>React</b>. Открыт к интересным проектам и коллаборациям.</p>
+        <div class="row" aria-label="теги">
+          <span class="badge">React</span>
+          <span class="badge">TypeScript</span>
+          <span class="badge">Node.js</span>
+          <span class="badge">UI/UX</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Навыки</h2>
+        <ul>
+          <li>Верстка: семантичный HTML5, адаптивность, доступность (a11y)</li>
+          <li>Стиль: современный CSS, Flex/Grid, анимации, BEM</li>
+          <li>JS/TS: React, Zustand, Vite, Jest, Playwright</li>
+          <li>Инфра: Git, Docker (базово), CI/CD</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Опыт</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <b>Компания А — Frontend Developer</b>
+            <span class="muted">2023 — по наст. время</span>
+            <div>Поддержка и развитие SPA, улучшение перформанса, дизайн-система.</div>
+          </div>
+          <div class="timeline-item">
+            <b>Фриланс — Верстальщик</b>
+            <span class="muted">2021 — 2023</span>
+            <div>Лендинги, виджеты, интеграции с CMS.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Проекты</h2>
+        <ul>
+          <li><b>TaskBoard</b> — доска задач на React + Zustand (drag-n-drop, офлайн-режим)</li>
+          <li><b>UI Kit</b> — набор переиспользуемых компонентов с документацией</li>
+          <li><b>Portfolio</b> — персональный сайт, Lighthouse 98+/100</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Контакты</h2>
+        <ul>
+          <li>Email: <a href="mailto:me@example.com">me@example.com</a></li>
+          <li>GitHub: <a href="https://github.com/username">github.com/username</a></li>
+          <li>Telegram: <a href="https://t.me/username">@username</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <footer>© <span id="year"></span> Имя Фамилия. Сделано с заботой о пользователях.</footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
